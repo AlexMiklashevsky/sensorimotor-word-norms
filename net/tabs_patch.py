@@ -192,3 +192,5 @@ for _a,_b in [("['rpi','Ratings per item'],",""),(_rpi_td,""),
   ("(!TS.q||(n.id+' '+(n.isel||[]).join(' ')).toLowerCase().includes(TS.q))",_srch),
   ('id="tq" placeholder="Find a paper or item (e.g., Lynott, food)"','id="tq" placeholder="Search all columns (e.g., Lynott, food, verbs)"')]:
     assert t.count(_a)==1,(_a[:60],t.count(_a)); t=t.replace(_a,_b)
+# v40: table column named "Citation community" (consistent terminology)
+_a="['community','Community']"; assert t.count(_a)==1; t=t.replace(_a,"['community','Citation community']")
