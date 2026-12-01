@@ -42,7 +42,7 @@ The overview table: one row per paper and language. 161 rows.
 | Item type | Kind of rated items (e.g., single words, phrases) and, where given, presentation mode. |
 | Parts of speech | Word classes of the items: one class; several classes with counts in brackets where reported; "Mixed (not specified)"; "Other" (classifiers, compounds, ideophones, reduplicated words). |
 | POS group | Parts of speech for filtering: Nouns, Verbs, Adjectives, Mixed, Other, Not reported. |
-| Item sampling | How the items were selected. |
+| Item selection | Which words were rated and how they were chosen: source of the words, selection criteria and exclusions, composition (categories, word classes); for experimental studies, the rated pool and the final selection. "source not reported" means nothing was found in the Methods text. |
 | Rating scale | Scale range, anchors and don't-know option. |
 | Raters (total) | Total number of raters. |
 | Ratings per item | Number of ratings per item. |

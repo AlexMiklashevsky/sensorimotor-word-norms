@@ -178,3 +178,10 @@ function set(v){i.hidden=v;s.hidden=!v;try{localStorage.setItem('smn_intro_hidde
 let v=false;try{v=localStorage.getItem('smn_intro_hidden')==='1'}catch(e){}
 i.hidden=v;s.hidden=!v;h.onclick=()=>set(true);s.onclick=()=>set(false)})();
 '''+_a,1)
+# v38: Item selection column in the table (one text per paper; replaces the former Item sampling field); search also finds words in it
+for _a,_b in [("['rpi','Ratings per item'],","['rpi','Ratings per item'],['isel','Item selection'],"),
+  ("join('; ')||'<span class=\"muted\">not stated</span>'}</td>","join('; ')||'<span class=\"muted\">not stated</span>'}</td><td class=\"isel\">${(n.isel||[]).map(x=>x.replace(/</g,'&lt;')).join(' | ')||'<span class=\"muted\">not stated</span>'}</td>"),
+  ("(!TS.q||n.id.toLowerCase().includes(TS.q))","(!TS.q||(n.id+' '+(n.isel||[]).join(' ')).toLowerCase().includes(TS.q))"),
+  ('id="tq" placeholder="Find a paper (e.g., Lynott)"','id="tq" placeholder="Find a paper or item (e.g., Lynott, food)"')]:
+    assert t.count(_a)==1,(_a[:60],t.count(_a)); t=t.replace(_a,_b)
+t=t.replace('.lbl{','#tbl td.isel{min-width:340px;max-width:520px;font-size:.92em}\n.lbl{',1)
