@@ -185,3 +185,10 @@ for _a,_b in [("['rpi','Ratings per item'],","['rpi','Ratings per item'],['isel'
   ('id="tq" placeholder="Find a paper (e.g., Lynott)"','id="tq" placeholder="Find a paper or item (e.g., Lynott, food)"')]:
     assert t.count(_a)==1,(_a[:60],t.count(_a)); t=t.replace(_a,_b)
 t=t.replace('.lbl{','#tbl td.isel{min-width:340px;max-width:520px;font-size:.92em}\n.lbl{',1)
+# v39: Ratings per item column removed from the table (still in the full table); search covers all table columns
+_rpi_td="<td>${(n.rpi||[]).map(x=>x.replace(/</g,'&lt;')).join('; ')||'<span class=\"muted\">not stated</span>'}</td>"
+_srch="(!TS.q||[n.id,n.year,n.language,n.cluster,n.cats,n.rater,...(n.f_rg||[]),...(n.f_pp||[]),...(n.f_pos||[]),...(n.n_items||[]).map(x=>x+' '+x.toLocaleString('en-US')),...(n.f_st||[]),...(n.f_scale||[]),...(n.isel||[]),n.community].join(' ').toLowerCase().includes(TS.q))"
+for _a,_b in [("['rpi','Ratings per item'],",""),(_rpi_td,""),
+  ("(!TS.q||(n.id+' '+(n.isel||[]).join(' ')).toLowerCase().includes(TS.q))",_srch),
+  ('id="tq" placeholder="Find a paper or item (e.g., Lynott, food)"','id="tq" placeholder="Search all columns (e.g., Lynott, food, verbs)"')]:
+    assert t.count(_a)==1,(_a[:60],t.count(_a)); t=t.replace(_a,_b)
