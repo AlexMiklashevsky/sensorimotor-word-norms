@@ -194,3 +194,8 @@ for _a,_b in [("['rpi','Ratings per item'],",""),(_rpi_td,""),
     assert t.count(_a)==1,(_a[:60],t.count(_a)); t=t.replace(_a,_b)
 # v40: table column named "Citation community" (consistent terminology)
 _a="['community','Community']"; assert t.count(_a)==1; t=t.replace(_a,"['community','Citation community']")
+# v41: Citation community column removed from the table (and from the table search)
+for _a,_b in [(",['community','Citation community']",""),
+  ("<td class=\"n\">${n.community??'–'}</td>",""),
+  (",...(n.isel||[]),n.community].join(' ')",",...(n.isel||[])].join(' ')")]:
+    assert t.count(_a)==1,(_a[:50],t.count(_a)); t=t.replace(_a,_b)
