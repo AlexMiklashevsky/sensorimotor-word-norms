@@ -130,15 +130,15 @@ for _a,_b in [("['cited_by','Cited by'],['potential_citers','Could cite it'],['c
   ("let sortK='cited_by',sortD=-1;","let sortK='id',sortD=1;")]:
     assert t.count(_a)==1,(_a[:60],t.count(_a)); t=t.replace(_a,_b)
 
-# v24: citation communities get their own colors (--k1..--k5), distinct from the category colors (--c1..--c6) and from not assigned (gray): palette chosen by the author (11 hues: odd = categories, even = communities); c2, c5, k3, k4 adjusted in lightness for separation and color-blind safety
-t=t.replace('--c7:#8a8984','--c7:#8a8984;--k1:#6836a9;--k2:#a93677;--k3:#916f57;--k4:#456b01;--k5:#36a968')
-assert t.count('--k1:#6836a9')>=1
+# v24 (revised 2026-12-02 by the author: communities use the same colors as the categories, in the same order; not assigned light gray #bdbcb7). Former: citation communities get their own colors (--k1..--k5), distinct from the category colors (--c1..--c6) and from not assigned (gray): palette chosen by the author (11 hues: odd = categories, even = communities); c2, c5, k3, k4 adjusted in lightness for separation and color-blind safety
+t=t.replace('--c7:#bdbcb7','--c7:#bdbcb7;--k1:#1f5fbf;--k2:#e8590c;--k3:#1baf7a;--k4:#d9a900;--k5:#b0207a')
+assert t.count('--k1:#1f5fbf')>=1
 for _a,_b in [("return n.community?`var(--c${COMMS.indexOf(n.community)+1})`","return n.community?`var(--k${Math.min(COMMS.indexOf(n.community)+1,5)})`"),
   ('<circle r="5" fill="var(--c${i+1})"/></svg>Commu','<circle r="5" fill="var(--k${Math.min(i+1,5)})"/></svg>Commu')]:
     assert t.count(_a)==1,(_a,t.count(_a)); t=t.replace(_a,_b)
 
 # v28: page metadata, icon, e-mail assembled on click (keeps the address away from simple harvesters)
-t=t.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="description" content="Interactive overview of sensorimotor word norm datasets across languages: citation network, categories of rating scales, searchable table, references and a guide for planning new rating studies.">\n<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%274%27 cy=%2711%27 r=%273%27 fill=%27%23363ea9%27/%3E%3Ccircle cx=%2712%27 cy=%2711%27 r=%273%27 fill=%27%23b046b8%27/%3E%3Ccircle cx=%278%27 cy=%274%27 r=%273%27 fill=%27%23a9363e%27/%3E%3C/svg%3E">',1)
+t=t.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="description" content="Interactive overview of sensorimotor word norm datasets across languages: citation network, categories of rating scales, searchable table, references and a guide for planning new rating studies.">\n<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%274%27 cy=%2711%27 r=%273%27 fill=%27%231f5fbf%27/%3E%3Ccircle cx=%2712%27 cy=%2711%27 r=%273%27 fill=%27%23e8590c%27/%3E%3Ccircle cx=%278%27 cy=%274%27 r=%273%27 fill=%27%231baf7a%27/%3E%3C/svg%3E">',1)
 _a="// tabs\nconst TABS="
 assert t.count(_a)==1
 t=t.replace(_a,"(function(){const m=document.getElementById('mailme');if(m)m.onclick=e=>{e.preventDefault();location.href='mailto:'+m.dataset.u+'@'+m.dataset.d}})();\n"+_a,1)
@@ -199,3 +199,6 @@ for _a,_b in [(",['community','Citation community']",""),
   ("<td class=\"n\">${n.community??'–'}</td>",""),
   (",...(n.isel||[]),n.community].join(' ')",",...(n.isel||[])].join(' ')")]:
     assert t.count(_a)==1,(_a[:50],t.count(_a)); t=t.replace(_a,_b)
+# v42: communities without an assignment use the same light gray as categories without one
+_a="`var(--k${Math.min(COMMS.indexOf(n.community)+1,5)})`:'var(--text-muted)'"; assert t.count(_a)>=1; t=t.replace(_a,"`var(--k${Math.min(COMMS.indexOf(n.community)+1,5)})`:'var(--c7)'")
+_a='<circle r="5" fill="var(--text-muted)"/></svg>Not assigned (no reference list'; assert t.count(_a)==1; t=t.replace(_a,'<circle r="5" fill="var(--c7)"/></svg>Not assigned (no reference list')
