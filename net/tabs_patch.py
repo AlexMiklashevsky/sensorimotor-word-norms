@@ -205,5 +205,5 @@ _a='<circle r="5" fill="var(--text-muted)"/></svg>Not assigned (no reference lis
 # v43: paper name links to the paper (DOI or web page, new tab); small "Data" link(s) under it where the data are openly available
 _a="rows.map(n=>`<tr><td>${n.id}${"
 assert t.count(_a)==1
-t=t.replace(_a,"rows.map(n=>`<tr><td>${/^https?:/.test(n.link||'')?`<a href=\"${n.link}\" target=\"_blank\" rel=\"noopener\">${n.id}</a>`:n.id}${(n.dlinks||[]).length?'<br>'+n.dlinks.map((u,i)=>`<a class=\"dlink\" href=\"${u}\" target=\"_blank\" rel=\"noopener\">Data${n.dlinks.length>1?' '+(i+1):''}</a>`).join(' '):''}${",1)
+t=t.replace(_a,"rows.map(n=>`<tr><td>${/^https?:/.test(n.link||'')?`<a href=\"${(n.link.match(/https?:\\/\\/\\S+/)||[''])[0]}\" target=\"_blank\" rel=\"noopener\">${n.id}</a>`:n.id}${(n.dlinks||[]).length?'<br>'+n.dlinks.map((u,i)=>`<a class=\"dlink\" href=\"${u}\" target=\"_blank\" rel=\"noopener\">Data${n.dlinks.length>1?' '+(i+1):''}</a>`).join(' '):''}${",1)
 t=t.replace('.lbl{','#tbl a.dlink{font-size:.85em}\n.lbl{',1)
