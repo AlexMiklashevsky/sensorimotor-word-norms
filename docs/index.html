@@ -214,7 +214,7 @@ details{margin:6px 0}summary{cursor:pointer;color:var(--text-secondary)}
 <h3 class="fh">Visitor statistics</h3>
 <p>This page counts visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which sets no cookies and stores no personal data. It records page views, the referring site, browser, screen size and country, only as totals. See the <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter privacy policy</a>.</p>
 <h3 class="fh">Last update</h3>
-<p>2026-12-03, 12:41 (CET)</p>
+<p>2026-12-03, 12:47 (CET)</p>
 </section>
 </div>
 <script>
@@ -313,7 +313,7 @@ function chips(){const box=document.getElementById('chips');box.innerHTML='';
   const t=document.createElement('span');t.className='muted';t.style.fontSize='12px';t.textContent='Pies return in the "Main category" view.';box.appendChild(t)}}
 function list(ids){return ids.length?'<ul>'+ids.slice().sort((a,b)=>byId[a].year-byId[b].year).map(i=>`<li>${i} <span class="muted">${byId[i].language}</span></li>`).join('')+'</ul>':'<p class="muted">none</p>'}
 function panel(){const p=document.getElementById('panel');if(!st.pin){p.innerHTML='<h3>Selected paper</h3><p class="muted">Click a node to see which table papers it cites and which cite it. Click empty space to clear.</p><p class="muted">Black arrows: the selected paper cites; blue arrows: cited by. Pie slices: categories of its rating scales. Ring-shaped nodes have no reference list available (no PDF, a web page or a dataset description), so they can only receive citations.</p>';return}
- const n=byId[st.pin];p.innerHTML=`<h3>${n.id}</h3><div class="meta">${n.language} · ${n.cluster}${n.cats?' (all: '+n.cats+')':''}${n.rater&&n.rater!=='human'?' · '+n.rater:''}${n.community?` · citation community ${n.community}`:''}</div>${n.link&&/^https?:/.test(n.link)?`<p><a href="${n.link}">Paper link</a></p>`:''}${(n.vars||[]).length?`<p class="muted" style="margin:4px 0"><b>Rated variables:</b> ${n.vars.map(x=>x.replace(/</g,"&lt;")).join(" | ")}</p>`:""}${(n.pop||[]).length?`<p class="muted" style="margin:4px 0"><b>Rater population:</b> ${n.pop.map(x=>x.replace(/</g,"&lt;")).join(" | ")}</p>`:""}
+ const n=byId[st.pin];p.innerHTML=`<h3>${n.id}</h3><div class="meta">${n.language} · ${n.cluster}${n.cats?' (all: '+n.cats+')':''}${n.rater&&n.rater!=='human'?' · '+n.rater:''}${n.community?` · citation community ${n.community}`:''}</div>${n.link&&/^https?:/.test(n.link)?`<p><a href="${(n.link.match(/https?:\/\/\S+/)||[''])[0]}" target="_blank" rel="noopener">Paper link</a></p>`:''}${(n.vars||[]).length?`<p class="muted" style="margin:4px 0"><b>Rated variables:</b> ${n.vars.map(x=>x.replace(/</g,"&lt;")).join(" | ")}</p>`:""}${(n.pop||[]).length?`<p class="muted" style="margin:4px 0"><b>Rater population:</b> ${n.pop.map(x=>x.replace(/</g,"&lt;")).join(" | ")}</p>`:""}
  <b>Cited by ${n.cited_by}</b> <span class="muted">of ${n.potential_citers} table papers that could cite it (same year or later, or citing a preprint)</span>${list(inn[n.id])}<b>Cites ${n.cites} table papers</b>${n.has_reference_list?'':' <span class="muted">(no reference list available)</span>'}${list(out[n.id])}`}
 function seg(id,key){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{st[key]=b.dataset.v;document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x===b));render()})}
 seg('layoutSeg','layout');seg('colorSeg','color');seg('labelSeg','labels');
