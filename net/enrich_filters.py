@@ -39,6 +39,7 @@ for n in N:
     n['rpi']=U([s for s in v('Ratings per item') if s])
     n['vars']=U([r.get('Sensorimotor variables','') for r in rows if r.get('Sensorimotor variables')])
     n['pop']=U([r.get('Rater population','') for r in rows if r.get('Rater population')])
+    n['dlinks']=U([u.rstrip('.,;)') for r in rows for u in __import__('re').findall(r'https?://[^\s,;)]+',r.get('Data link') or '')])
     n['isel']=U([r['_v3'].get('Item selection','') for r in rows if r['_v3'].get('Item selection')])
     n['n_items']=sorted(set(r['Number of items'] for r in rows if isinstance(r.get('Number of items'),int)))
 json.dump(N,open('nodes.json','w'),ensure_ascii=False,indent=0)

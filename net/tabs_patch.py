@@ -202,3 +202,8 @@ for _a,_b in [(",['community','Citation community']",""),
 # v42: communities without an assignment use the same light gray as categories without one
 _a="`var(--k${Math.min(COMMS.indexOf(n.community)+1,5)})`:'var(--text-muted)'"; assert t.count(_a)>=1; t=t.replace(_a,"`var(--k${Math.min(COMMS.indexOf(n.community)+1,5)})`:'var(--c7)'")
 _a='<circle r="5" fill="var(--text-muted)"/></svg>Not assigned (no reference list'; assert t.count(_a)==1; t=t.replace(_a,'<circle r="5" fill="var(--c7)"/></svg>Not assigned (no reference list')
+# v43: paper name links to the paper (DOI or web page, new tab); small "Data" link(s) under it where the data are openly available
+_a="rows.map(n=>`<tr><td>${n.id}${"
+assert t.count(_a)==1
+t=t.replace(_a,"rows.map(n=>`<tr><td>${/^https?:/.test(n.link||'')?`<a href=\"${n.link}\" target=\"_blank\" rel=\"noopener\">${n.id}</a>`:n.id}${(n.dlinks||[]).length?'<br>'+n.dlinks.map((u,i)=>`<a class=\"dlink\" href=\"${u}\" target=\"_blank\" rel=\"noopener\">Data${n.dlinks.length>1?' '+(i+1):''}</a>`).join(' '):''}${",1)
+t=t.replace('.lbl{','#tbl a.dlink{font-size:.85em}\n.lbl{',1)
