@@ -207,3 +207,9 @@ _a="rows.map(n=>`<tr><td>${n.id}${"
 assert t.count(_a)==1
 t=t.replace(_a,"rows.map(n=>`<tr><td>${/^https?:/.test(n.link||'')?`<a href=\"${(n.link.match(/https?:\\/\\/\\S+/)||[''])[0]}\" target=\"_blank\" rel=\"noopener\">${n.id}</a>`:n.id}${(n.dlinks||[]).length?'<br>'+n.dlinks.map((u,i)=>`<a class=\"dlink\" href=\"${u}\" target=\"_blank\" rel=\"noopener\">Data${n.dlinks.length>1?' '+(i+1):''}</a>`).join(' '):''}${",1)
 t=t.replace('.lbl{','#tbl a.dlink{font-size:.85em}\n.lbl{',1)
+# v44: Details section "How the table entries were extracted" (text approved by the author 2026-12-03), between the search section and "How the network was built"
+_a='<h3 class="fh">How the network was built</h3>'; assert t.count(_a)==1
+t=t.replace(_a,'''<h3 class="fh">How the table entries were extracted</h3>
+<p>The column Item selection describes which words were rated in each dataset and how they were chosen: where the words came from, the selection criteria and exclusions, and the composition of the set (e.g., semantic categories or word classes). Only rated words are described; fillers and pseudowords that were not rated are left out. For experimental studies that rated a larger pool of words to select their stimuli, both the rated pool and the selected subset are described.</p>
+<p>The descriptions were extracted from the Stimuli or Materials sections of the papers with the help of an AI assistant (Claude, Anthropic) and spot-checked by the authors. Where a paper does not say where its words came from, the entry reads „source not reported“. This means that nothing was found in the Methods section after a search of the full text; supplementary materials were not checked. Four datasets could not be checked against a full text: for two, no full text was available, one is described only in a conference abstract, and one only through its rating instructions.</p>
+'''+_a,1)
