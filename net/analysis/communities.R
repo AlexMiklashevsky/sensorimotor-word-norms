@@ -50,6 +50,28 @@ f <- function(x) as.integer(factor(x))
 agree <- function(x, m) round(compare(f(x), com, method = m), 3)
 # categories of each paper (all categories its scales belong to)
 catl <- setNames(strsplit(nodes$categories, "; ", fixed = TRUE), nodes$id)
+# overlapping NMI (McDaid, Greene & Hurley, 2011, arXiv:1110.2515; after Lancichinetti, Fortunato & Kertesz, 2009):
+# NMI for covers, in which a paper may belong to several categories; 0 = no relation, 1 = identical groupings
+hh <- function(p) ifelse(p > 0, -p * log2(p), 0)
+Hb <- function(x) { p <- mean(x); hh(p) + hh(1 - p) }
+Hcond <- function(x, Y) {  # H(X_k | Y): best-matching set of Y; matches no better than chance are ignored
+  best <- NA
+  for (y in Y) {
+    p11 <- mean(x & y); p10 <- mean(x & !y); p01 <- mean(!x & y); p00 <- mean(!x & !y)
+    if (hh(p11) + hh(p00) > hh(p01) + hh(p10)) best <- min(best, hh(p11) + hh(p10) + hh(p01) + hh(p00) - Hb(y), na.rm = TRUE)
+  }
+  if (is.na(best)) Hb(x) else best
+}
+as_sets <- function(L) { labs <- sort(unique(unlist(L))); lapply(setNames(labs, labs), function(l) vapply(L, function(s) l %in% s, logical(1))) }
+onmi <- function(XL, YL) {
+  X <- as_sets(XL); Y <- as_sets(YL); HX <- sum(sapply(X, Hb)); HY <- sum(sapply(Y, Hb))
+  0.5 * (HX - sum(sapply(X, Hcond, Y = Y)) + HY - sum(sapply(Y, Hcond, Y = X))) / max(HX, HY)
+}
+comL <- as.list(as.character(com)); catc <- unname(catl[ids])
+onmi_cat <- onmi(catc, comL); onmi_sty <- onmi(as.list(sty), comL); onmi_lan <- onmi(as.list(lan), comL)
+# chance level for categories: shuffle the papers' category sets 2,000 times
+set.seed(2026)
+null_onmi <- replicate(2000, onmi(sample(catc), comL))
 
 # composition of each community
 comp <- list()
@@ -72,6 +94,8 @@ res <- list(
   stability_mean_ARI = round(mean(stab), 3), stability_min_ARI = round(min(stab), 3),
   ARI_vs_language = agree(lan, "adjusted.rand"), NMI_vs_language = agree(lan, "nmi"),
   ARI_vs_study = agree(sty, "adjusted.rand"), NMI_vs_study = agree(sty, "nmi"),
+  oNMI_vs_categories = round(onmi_cat, 3), oNMI_vs_study = round(onmi_sty, 3), oNMI_vs_language = round(onmi_lan, 3),
+  oNMI_categories_null_mean = round(mean(null_onmi), 3), oNMI_categories_null_p99 = round(quantile(null_onmi, 0.99)[[1]], 3), oNMI_categories_null_max = round(max(null_onmi), 3),
   newer_cited_edges = nrow(newer), newer_examples = lapply(seq_len(min(8, nrow(newer))), function(i) c(newer$citing[i], newer$cited[i])),
   min_community_size = MIN_SIZE, unassigned = unassigned, n_unassigned = length(unassigned),
   isolates = setdiff(nodes$id[nodes$has_reference_list], V(u)$name), hollow = nodes$id[!nodes$has_reference_list],

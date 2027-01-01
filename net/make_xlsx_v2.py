@@ -11,7 +11,7 @@ for e in RJ: ws3.append([e['citing'],e['cited'],e.get('reason','')])
 ws4=wb.create_sheet('Communities'); ws4.append(['Community','Papers','Categories (papers with a scale in each)','Study types','Most cited (cited by)','Mean pairwise co-assignment (100 runs)','Runs with all members together'])
 for c,d in R['communities'].items(): ws4.append([int(c),d['size'],'; '.join(f"{a}: {b}" for a,b in d['categories']),'; '.join(f"{a}: {b}" for a,b in d['study']),'; '.join(f"{a} ({b})" for a,b in d['top']),d['mean_coassign'],d['together_all']])
 ws5=wb.create_sheet('Summary')
-for k in ['n_nodes_graph','n_edges','n_nodes_community','n_edges_community','modularity_best','stability_mean_ARI','stability_min_ARI','NMI_vs_study','ARI_vs_study','NMI_vs_language','ARI_vs_language','edges_shared_category','newer_cited_edges']:
+for k in ['n_nodes_graph','n_edges','n_nodes_community','n_edges_community','modularity_best','stability_mean_ARI','stability_min_ARI','NMI_vs_study','ARI_vs_study','NMI_vs_language','ARI_vs_language','oNMI_vs_categories','oNMI_vs_study','oNMI_vs_language','oNMI_categories_null_mean','oNMI_categories_null_p99','oNMI_categories_null_max','edges_shared_category','newer_cited_edges']:
     ws5.append([k,R[k]])
 for s in wb.worksheets:
     for c in s[1]: c.font=Font(bold=True)
