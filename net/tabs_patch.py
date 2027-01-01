@@ -225,3 +225,37 @@ for _a,_b,_c in [
   (",n.language,n.cluster,n.cats,",",n.language,...(n.pie||[]).map(([k])=>CL[k-1]),n.cats,",1),
   ("${n.language} · ${n.cluster}${n.cats?' (all: '+n.cats+')':''}","${n.language} · ${n.cats?((n.pie||[]).length>1?'categories ':'category ')+n.cats:n.cluster}",2)]:
     assert t.count(_a)==_c,(_a[:50],t.count(_a)); t=t.replace(_a,_b)
+# v47: heatmap of datasets per language x category under the network (author 2027-01-01).
+# Built at every update from the current table (data/sensorimotor_norms_table.xlsx, written by build_table.py before this step),
+# so new datasets and languages appear automatically.
+import openpyxl as _ox, matplotlib as _mpl, html as _h
+_ws=_ox.load_workbook(_os.path.join(_os.environ.get('SMN_ROOT',_os.path.dirname(_os.getcwd())),'data','sensorimotor_norms_table.xlsx'),read_only=True)['Sensorimotor norms']
+_rows=list(_ws.iter_rows(values_only=True)); _hd=list(_rows[0])
+_cc=[c for c in _hd if c and c[:2] in ('1 ','2 ','3 ','4 ','5 ','6 ')]; _li=_hd.index('Language')
+_cnt={}; _tot={}
+for _r in _rows[1:]:
+    if not _r or not _r[_li]: continue
+    _lg=str(_r[_li]).split(' (')[0].strip(); _tot[_lg]=_tot.get(_lg,0)+1
+    for _c in _cc:
+        if _r[_hd.index(_c)] not in (None,''): _cnt[(_lg,_c)]=_cnt.get((_lg,_c),0)+1
+_langs=sorted(_tot,key=lambda l:(-_tot[l],l)); _vmax=max(_cnt.values()) if _cnt else 1
+_cm=_mpl.colormaps['YlOrBr']
+def _cell(v):
+    if not v: return '<td class="z">0</td>'
+    x=(v/_vmax)**0.5; bg=_mpl.colors.to_hex(_cm(x)); fg='#fff' if x>0.62 else '#000'
+    return f'<td style="background:{bg};color:{fg}">{v}</td>'
+_short=['1<br>Global<br>sensory','2<br>Experience<br>per sense','3<br>Perceptual<br>features','4<br>Bodily<br>involvement','5<br>Specific<br>effector','6<br>Body-object<br>interaction']
+_hm=('<div class="hmbox"><h3 class="fh">Datasets per language and category</h3>'
+     f'<p class="muted">{sum(_tot.values())} datasets in {len(_langs)} languages. A dataset counts in every category that one of its scales belongs to, so a row\'s cells can add up to more than its total. Darker cells hold more datasets (square-root scale).</p>'
+     '<div class="hmwrap"><table class="hm"><thead><tr><th scope="col">Language</th>'
+     + ''.join(f'<th scope="col" title="{_h.escape(c)}">{s}</th>' for c,s in zip(_cc,_short)) + '<th scope="col">All</th></tr></thead><tbody>'
+     + ''.join(f'<tr><th scope="row">{_h.escape(l)}</th>' + ''.join(_cell(_cnt.get((l,c),0)) for c in _cc) + f'<td class="tot">{_tot[l]}</td></tr>' for l in _langs)
+     + '</tbody></table></div></div>')
+_a='<div class="cards" id="cards"></div>\n</section>'
+assert t.count(_a)==1; t=t.replace(_a,'<div class="cards" id="cards"></div>\n'+_hm+'\n</section>')
+_a='</style>'
+assert t.count(_a)>=1
+t=t.replace(_a,'.hmbox{margin-top:1.6em}.hmwrap{overflow-x:auto}table.hm{border-collapse:separate;border-spacing:2px;font-size:.85em;width:auto;margin:0}table.hm th,table.hm td{border:none}table.hm thead th{text-align:center}table.hm thead th:first-child{text-align:right}'
+  'table.hm th{font-weight:normal;padding:2px 6px;vertical-align:bottom;line-height:1.25}table.hm tbody th{text-align:right;white-space:nowrap}'
+  'table.hm td{text-align:center;min-width:4.2em;padding:4px 2px;font-variant-numeric:tabular-nums}table.hm td.z{background:#fffbe9;color:#6b6b6b}'
+  'table.hm td.tot{text-align:left;padding-left:8px}\n'+_a,1)
