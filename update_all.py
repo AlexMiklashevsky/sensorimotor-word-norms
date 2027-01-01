@@ -18,7 +18,8 @@ run('build_table.py',ROOT,TABLE)
 if a.table_version: shutil.copy(TABLE,os.path.join(OUT,f'sensorimotor_norms_table_v{a.table_version}.xlsx'))
 run('net/make_rows.py'); run('refs/make_dois.py')
 if not a.skip_network_analysis:
-    run('assemble_v2.py',NET); run('export_for_r.py',NET)
+    run('assemble_v2.py',NET); run('refs/build_refs.py')  # author metadata for the shared-author check
+    run('export_for_r.py',NET)
     print('>> Rscript analysis/communities.R'); r=subprocess.run(['Rscript','analysis/communities.R'],cwd=NET,env=dict(os.environ,LANG='C.UTF-8',LC_ALL='C.UTF-8'))
     if r.returncode: sys.exit('STOPPED: the R analysis failed (is R with the packages igraph and jsonlite installed?)')
     run('merge_r.py',NET); run('layout_v2.py',NET)

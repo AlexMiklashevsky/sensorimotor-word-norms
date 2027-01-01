@@ -73,6 +73,24 @@ onmi_cat <- onmi(catc, comL); onmi_sty <- onmi(as.list(sty), comL); onmi_lan <- 
 set.seed(2026)
 null_onmi <- replicate(2000, onmi(sample(catc), comL))
 
+# check for research groups: remove the links between papers that share an author (family name + first initial,
+# from the reference metadata) and rerun the same community detection
+auth <- setNames(strsplit(ifelse(is.na(nodes$authors), "", nodes$authors), "; ", fixed = TRUE), nodes$id)
+auth <- lapply(auth, function(x) x[nzchar(x)])  # papers without author metadata share no author
+shared <- mapply(function(a, b) length(intersect(auth[[a]], auth[[b]])) > 0, edges$citing, edges$cited)
+u2 <- to_undir(graph_from_data_frame(edges[!shared, ], directed = TRUE, vertices = nodes), mode = "collapse")
+u2 <- delete_vertices(u2, nodes$id[!nodes$has_reference_list])
+u2 <- delete_vertices(u2, V(u2)[degree(u2) == 0])
+ids2 <- sort(V(u2)$name)
+runs2 <- lapply(0:99, function(s) { set.seed(s); cl <- cluster_louvain(u2, resolution = 1); list(mod = modularity(cl), lab = membership(cl)[ids2]) })
+mods2 <- sapply(runs2, `[[`, "mod"); com2 <- runs2[[which.max(mods2)]]$lab
+small2 <- names(which(table(com2) < MIN_SIZE)); com2 <- com2[!as.character(com2) %in% small2]
+stab2 <- apply(pairs, 2, function(p) compare(runs2[[p[1]]]$lab, runs2[[p[2]]]$lab, method = "adjusted.rand"))
+i2 <- names(com2); c2L <- as.list(as.character(com2)); catc2 <- unname(catl[i2])
+onmi2_cat <- onmi(catc2, c2L); onmi2_sty <- onmi(as.list(nodes$study_type[match(i2, nodes$id)]), c2L); onmi2_lan <- onmi(as.list(nodes$language[match(i2, nodes$id)]), c2L)
+set.seed(2026)
+null2 <- replicate(2000, onmi(sample(catc2), c2L))
+
 # composition of each community
 comp <- list()
 for (k in sort(unique(com))) {
@@ -97,6 +115,11 @@ res <- list(
   oNMI_vs_categories = round(onmi_cat, 3), oNMI_vs_study = round(onmi_sty, 3), oNMI_vs_language = round(onmi_lan, 3),
   oNMI_categories_null_mean = round(mean(null_onmi), 3), oNMI_categories_null_p99 = round(quantile(null_onmi, 0.99)[[1]], 3), oNMI_categories_null_max = round(max(null_onmi), 3),
   newer_cited_edges = nrow(newer), newer_examples = lapply(seq_len(min(8, nrow(newer))), function(i) c(newer$citing[i], newer$cited[i])),
+  shared_author_links = sum(shared), noshared_edges = sum(!shared), noshared_n_nodes = vcount(u2), noshared_n_communities = length(unique(com2)),
+  noshared_n_unassigned = length(ids2) - length(i2), noshared_modularity = round(max(mods2), 3),
+  noshared_stability_mean_ARI = round(mean(stab2), 3), noshared_stability_min_ARI = round(min(stab2), 3),
+  noshared_oNMI_vs_categories = round(onmi2_cat, 3), noshared_oNMI_vs_study = round(onmi2_sty, 3), noshared_oNMI_vs_language = round(onmi2_lan, 3),
+  noshared_oNMI_null_p99 = round(quantile(null2, 0.99)[[1]], 3),
   min_community_size = MIN_SIZE, unassigned = unassigned, n_unassigned = length(unassigned),
   isolates = setdiff(nodes$id[nodes$has_reference_list], V(u)$name), hollow = nodes$id[!nodes$has_reference_list],
   communities = comp, top_cited = lapply(topc, function(v) list(v, unname(cited_by[v]), unname(potential[v]))),
