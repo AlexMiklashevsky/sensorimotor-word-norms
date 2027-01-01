@@ -259,3 +259,8 @@ t=t.replace(_a,'.hmbox{margin-top:1.6em}.hmwrap{overflow-x:auto}table.hm{border-
   'table.hm th{font-weight:normal;padding:2px 6px;vertical-align:bottom;line-height:1.25}table.hm tbody th{text-align:right;white-space:nowrap}'
   'table.hm td{text-align:center;min-width:4.2em;padding:4px 2px;font-variant-numeric:tabular-nums}table.hm td.z{background:#fffbe9;color:#6b6b6b}'
   'table.hm td.tot{text-align:left;padding-left:8px}\n'+_a,1)
+# v48: all text blocks in black (author 2027-01-01): light-mode primary text #000, and notes, captions, labels and
+# table headers use the primary text colour instead of the grey secondary/muted tones (button states keep theirs)
+_a='--text-primary:#0b0b0b'
+assert t.count(_a)==1; t=t.replace(_a,'--text-primary:#000')
+t=t.replace('</style>','.viz-root .sub,.viz-root .muted,.viz-root summary,.viz-root .panel .meta,.viz-root .card .k,.viz-root th,.viz-root .pchecks .pdesc,.viz-root .pchecks .pgrp,.viz-root .plist .pk,.viz-root .ptag,.viz-root .lbl,.viz-root .zhint{color:var(--text-primary)}\n</style>',1)
