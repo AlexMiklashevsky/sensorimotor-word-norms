@@ -59,7 +59,7 @@ for s in S:
         elif not any(c.get(f'cat{i}') in ('core','border') for i in range(1,7)) and not c.get('R'): W.append(f'Scale without category: {s["key"]} / {s["scale"]}')
         if c:
             for i in range(1,7):
-                if c.get(f'cat{i}')=='core' and dim(i,s['scale'])=='other': W.append(f'Dimension not recognized (add a rule in net/dims.py): category {i}, {s["key"]} / {s["scale"]}')
+                if c.get(f'cat{i}')=='core' and dim(i,s['scale'],s['key'])=='other': W.append(f'Dimension not recognized (add a rule in net/dims.py): category {i}, {s["key"]} / {s["scale"]}')
 # 6 hand-written community texts
 sig=J('net/community_signature.json')['communities']; cur=collections.defaultdict(set)
 for n in N:

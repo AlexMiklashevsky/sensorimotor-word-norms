@@ -839,7 +839,7 @@
   "lang": "",
   "scale": "holdability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Speed and Majid (2017)|Dutch",
@@ -1170,7 +1170,7 @@
   "lang": "",
   "scale": "graspability",
   "R": "R4",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Amsel et al. (2012)|English",
@@ -1674,7 +1674,7 @@
   "lang": "",
   "scale": "graspability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Heard et al. (2019)|English",
@@ -1703,7 +1703,7 @@
   "lang": "",
   "scale": "graspability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Bonin et al. (2015)|French",
@@ -1829,28 +1829,28 @@
   "lang": "",
   "scale": "graspability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Paisios (2024)|French",
   "lang": "",
   "scale": "action association",
   "R": "R2a",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Paisios (2024)|French",
   "lang": "",
   "scale": "usability (can be used with the hands)",
   "R": "R6",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Paisios (2024)|French",
   "lang": "",
   "scale": "number of manual actions",
   "R": "R6",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Paisios (2024)|French",
@@ -1942,7 +1942,7 @@
   "lang": "",
   "scale": "manipulability (hands)",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Dreyer et al. (2015)|German",
@@ -2748,7 +2748,7 @@
   "lang": "",
   "scale": "manipulability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Miklashevsky (2018)|Russian",
@@ -2902,7 +2902,7 @@
   "lang": "",
   "scale": "manipulability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Hinojosa et al. (2016)|Spanish",
@@ -2930,7 +2930,7 @@
   "lang": "",
   "scale": "graspability",
   "R": "R4",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Díez-Álamo et al. (2018)|Spanish",
@@ -4311,7 +4311,7 @@
   "lang": "Russian",
   "scale": "manipulability",
   "R": "R2a",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Vladimirova et al. (2023)|Russian",
@@ -4325,7 +4325,7 @@
   "lang": "Tatar",
   "scale": "manipulability",
   "R": "R2a",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Vladimirova et al. (2023)|Tatar",
@@ -4339,7 +4339,7 @@
   "lang": "Khakas",
   "scale": "manipulability",
   "R": "R2a",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Vladimirova et al. (2023)|Khakas",
@@ -5235,14 +5235,14 @@
   "lang": "English",
   "scale": "graspability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Stoinski et al. (2024)|English",
   "lang": "English",
   "scale": "holdability",
   "R": "R3",
-  "cat5": "core"
+  "cat6": "core"
  },
  {
   "key": "Stoinski et al. (2024)|English",

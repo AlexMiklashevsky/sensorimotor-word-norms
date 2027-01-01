@@ -17,7 +17,7 @@ for s in _S:
     lab=s['key'].split('|')[0]
     if lab not in _ids: continue
     c=_C.get((s['key'],s['scale']),{})
-    dd=[f"{k}|{_dim(k,s['scale'])}" for k in range(1,7) if c.get(f'cat{k}')=='core']
+    dd=[f"{k}|{_dim(k,s['scale'],s['key'])}" for k in range(1,7) if c.get(f'cat{k}')=='core']
     if not dd: continue
     w2=_clean(w,280)
     if len(w2)>1 and w2[0]=='"' and w2[-1]=='"' and w2.count('"')==2: w2=w2[1:-1].strip()

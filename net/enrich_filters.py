@@ -28,7 +28,7 @@ for n in N:
     n['f_pos']=U([s or 'Not reported' for s in v('POS group')])
     n['f_nb']=U([s or 'Not stated' for s in v('Items (category)')])
     keys=[r['_key'] for r in rows]
-    n['f_dim']=U(sorted(f"{k}|{dim(k,sc['scale'])}" for kk in keys for sc in SC.get(kk,[]) for k in range(1,7) if CO.get((kk,sc['scale']),{}).get(f'cat{k}')=='core'))
+    n['f_dim']=U(sorted(f"{k}|{dim(k,sc['scale'],kk)}" for kk in keys for sc in SC.get(kk,[]) for k in range(1,7) if CO.get((kk,sc['scale']),{}).get(f'cat{k}')=='core'))
     f=[]
     for r in rows:
         x=fmts(r.get('Rating scale'))
