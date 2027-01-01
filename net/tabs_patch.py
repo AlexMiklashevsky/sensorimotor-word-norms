@@ -246,9 +246,9 @@ def _cell(v):
     return f'<td style="background:{bg};color:{fg}">{v}</td>'
 _short=['1<br>Global<br>sensory','2<br>Experience<br>per sense','3<br>Perceptual<br>features','4<br>Bodily<br>involvement','5<br>Specific<br>effector','6<br>Body-object<br>interaction']
 _hm=('<div class="hmbox"><h3 class="fh">Datasets per language and category</h3>'
-     f'<p class="muted">{sum(_tot.values())} datasets in {len(_langs)} languages. A dataset counts in every category that one of its scales belongs to, so a row\'s cells can add up to more than its total. Darker cells hold more datasets (square-root scale).</p>'
+     f'<p class="muted">{sum(_tot.values())} datasets in {len(_langs)} languages. A dataset counts in every category that one of its scales belongs to, so a row\'s cells can add up to more than its total in the last column. Darker cells hold more datasets (square-root scale).</p>'
      '<div class="hmwrap"><table class="hm"><thead><tr><th scope="col">Language</th>'
-     + ''.join(f'<th scope="col" title="{_h.escape(c)}">{s}</th>' for c,s in zip(_cc,_short)) + '<th scope="col">All</th></tr></thead><tbody>'
+     + ''.join(f'<th scope="col" title="{_h.escape(c)}">{s}</th>' for c,s in zip(_cc,_short)) + '<th scope="col">Total<br>datasets</th></tr></thead><tbody>'
      + ''.join(f'<tr><th scope="row">{_h.escape(l)}</th>' + ''.join(_cell(_cnt.get((l,c),0)) for c in _cc) + f'<td class="tot">{_tot[l]}</td></tr>' for l in _langs)
      + '</tbody></table></div></div>')
 _a='<div class="cards" id="cards"></div>\n</section>'
