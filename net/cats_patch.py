@@ -2,12 +2,12 @@
 import collections as _co
 def _cat(k):
     anyc=[n for n in nodes if any(c==k for c,_ in n['pie'])]
-    main=[n for n in nodes if n['cluster'].startswith(str(k)+' ')]
+    main=anyc  # all papers with a scale in the category (the main-category rule was dropped, author 2027-01-01)
     top=', '.join(f"{n['id']} ({n['cited_by']})" for n in sorted(main,key=lambda n:(-n['cited_by'],n['id']))[:5])
     st=_co.Counter(n['study'] for n in main); cm=_co.Counter(n.get('community') for n in main if n.get('community'))
     return len(anyc),len(main),top,st,cm,main
 _d={k:_cat(k) for k in range(1,7)}
-def _h(k): a,m,_,_,_,_=_d[k]; return f"{a} papers; main category of {m}"
+def _h(k): a,m,_,_,_,_=_d[k]; return f"{a} papers"
 def _top(k): return _d[k][2]
 def _cm(k,c): return _d[k][4].get(c,0)
 def _st(k,s): return _d[k][3].get(s,0)
@@ -19,7 +19,7 @@ def _stats(k):
     parts=', '.join(f"{n} {(_ST1 if n==1 else _ST).get(x,x)}" for x,n in st.most_common())
     com=', '.join(f"{c} ({n})" for c,n in sorted(cm.items(),key=lambda z:-z[1]))
     nocom=m-sum(cm.values())
-    return f"Of the {m} main-category papers: {parts}."  # per-community counts removed (user, 2026-11-25)
+    return f"Of the {m} papers: {parts}."  # per-community counts removed (user, 2026-11-25)
 def _cooc(k):
     anyc=[n for n in nodes if any(c==k for c,_ in n['pie'])]
     alone=sum(1 for n in anyc if {c for c,_ in n['pie']}=={k})
@@ -32,7 +32,7 @@ def _cotext(k):
     if top and top[1]>1: t+=f"; it is most often combined with category {top[0]} ({top[1]} {'paper' if top[1]==1 else 'papers'})"
     return t+'.'
 F+=f"""
-<p><b>The six categories.</b> Each rating scale in the overview table was assigned to one or more categories according to what raters were asked to judge. Categories were defined top-down, based on theoretical analysis of constructs measured in available datasets. A paper's pie shows every category its scales belong to, and its main category is the one with the most scales (see "How the network was built"). Counts below: papers with at least one scale in the category, and papers for which it is the main category; "most cited" lists main-category papers with the number of later table papers citing them.</p>
+<p><b>The six categories.</b> Each rating scale in the overview table was assigned to one or more categories according to what raters were asked to judge. Categories were defined top-down, based on theoretical analysis of constructs measured in available datasets. A paper's pie shows every category its scales belong to. Counts below: papers with at least one scale in the category; "most cited" lists these papers with the number of later table papers citing them.</p>
 <ul>
 <li><b>1 Global sensory experience (SER; {_h(1)}):</b> one overall rating of how much sensory experience a word evokes, without separating the senses (Juhasz et al., 2011: "the degree of sensory experience each one evokes for you"). {_stats(1)} {_cotext(1)} Most cited: {_top(1)}.</li>
 <li><b>2 Experience per sense ({_h(2)}):</b> a separate rating for each modality (vision, hearing, touch, taste, smell, often interoception), as in the Lancaster norms ("To what extent do you experience WORD", answered by seeing, by hearing, etc.). {_stats(2)} {_cotext(2)} Most cited: {_top(2)}.</li>
@@ -81,7 +81,7 @@ _rg=f"""<p>Who actually gave the ratings: the sample of raters, not the person t
 {_small}
 </ul>"""
 _H=lambda s:f'<h3 class="fh">{s}</h3>\n'
-F=_H('Main category')+_cats.strip()+'\n'+_H('Citation community')+_comm.strip()+'\n'+_split.strip()+'\n'+_H('Rater group')+_rg+'\n'+_H('Perspective')+_pers.strip()
+F=_H('Categories')+_cats.strip()+'\n'+_H('Citation community')+_comm.strip()+'\n'+_split.strip()+'\n'+_H('Rater group')+_rg+'\n'+_H('Perspective')+_pers.strip()
 t=t.replace('h3{margin:0 0 4px;font-size:14px}','h3{margin:0 0 4px;font-size:14px}\nh3.fh{font-size:15px;margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line)}\n#findings h3.fh:first-child{border-top:none;padding-top:0;margin-top:4px}',1)
 # v17: page title
 for _a,_b in [('<title>Citation network of sensorimotor norm datasets</title>','<title>Sensorimotor word norms: an overview</title>'),('<h1>Who cites whom: sensorimotor norm datasets</h1>','<h1>Sensorimotor word norms: an overview</h1>')]:

@@ -216,3 +216,12 @@ t=t.replace(_a,'''<h3 class="fh">How the table entries were extracted</h3>
 # v45: Paper link in the Selected paper panel opens in a new tab and uses the first URL only (as in the table)
 _a='<p><a href="${n.link}">Paper link</a></p>'; assert t.count(_a)==1
 t=t.replace(_a,'<p><a href="${(n.link.match(/https?:\\/\\/\\S+/)||[\'\'])[0]}" target="_blank" rel="noopener">Paper link</a></p>')
+# v46: the main-category rule is dropped everywhere (author 2027-01-01): color switch, table column, search, tooltip and panel show all categories
+for _a,_b,_c in [
+  ('data-v="cluster">Main category</button>','data-v="cluster">Categories</button>',1),
+  ('Pies return in the "Main category" view.','Pies return in the "Categories" view.',1),
+  ("['cluster','Main category'],","['cats','Categories'],",1),
+  ("<td>${n.cluster}${n.cats?'<br><span class=\"muted\">all: '+n.cats+'</span>':''}","<td>${(n.pie||[]).length?n.pie.map(([k,s])=>CL[k-1]+(s==='border'?' (border)':'')).join('<br>'):n.cluster}",1),
+  (",n.language,n.cluster,n.cats,",",n.language,...(n.pie||[]).map(([k])=>CL[k-1]),n.cats,",1),
+  ("${n.language} · ${n.cluster}${n.cats?' (all: '+n.cats+')':''}","${n.language} · ${n.cats?((n.pie||[]).length>1?'categories ':'category ')+n.cats:n.cluster}",2)]:
+    assert t.count(_a)==_c,(_a[:50],t.count(_a)); t=t.replace(_a,_b)

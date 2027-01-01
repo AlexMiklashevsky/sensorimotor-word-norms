@@ -46,4 +46,4 @@ for a,b in FILT:
     assert t.count(a)==1,(t.count(a),a[:70]); t=t.replace(a,b)
 # v9: NMI card shows only the category value
 _a=",[R.NMI_vs_cluster.toFixed(2)+' vs '+R.NMI_vs_language.toFixed(2),'agreement (NMI) of communities with main category vs. language']"
-assert t.count(_a)==1; t=t.replace(_a,",[R.NMI_vs_cluster.toFixed(2),'overlap (NMI, 0-1) between citation communities and theoretical constructs (main categories)']")
+assert t.count(_a)==1; t=t.replace(_a,"")  # card removed with the main-category rule (author 2027-01-01)
