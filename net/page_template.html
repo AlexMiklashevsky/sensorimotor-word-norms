@@ -103,7 +103,7 @@ const nodeEls=N.map(n=>{const g=el('g',{tabindex:0,role:'button','aria-label':n.
 const labEls=N.map(n=>el('text',{class:'nlabel','text-anchor':'middle'},gL));
 svg.addEventListener('click',()=>{st.pin=null;render();panel()});
 const tip=document.getElementById('tip'),stage=document.getElementById('stage');
-function showTip(n,ev){const r=stage.getBoundingClientRect();tip.innerHTML=`<b>${n.id}</b>${n.language} · ${n.cluster}${n.community?` · community ${n.community}`:''}<br>Cited by ${n.cited_by} of ${n.potential_citers} later table papers · cites ${n.cites}${n.has_reference_list?'':'<br><span class="muted">No reference list available (hollow node)</span>'}`;
+function showTip(n,ev){const r=stage.getBoundingClientRect();tip.innerHTML=`<b>${n.id}</b>${n.language} · ${n.cluster}${n.community?` · Community ${n.community}`:''}<br>Cited by ${n.cited_by} of ${n.potential_citers} later table papers · cites ${n.cites}${n.has_reference_list?'':'<br><span class="muted">No reference list available (hollow node)</span>'}`;
  tip.style.display='block';let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;if(x>r.width-290)x-=300;tip.style.left=x+'px';tip.style.top=y+'px'}
 function visible(n){return st.active.has(n.cluster)&&(!st.q||n.id.toLowerCase().includes(st.q))}
 function render(){
@@ -138,7 +138,7 @@ function chips(){const box=document.getElementById('chips');box.innerHTML='';
   const t=document.createElement('span');t.className='muted';t.style.fontSize='12px';t.textContent='Shape still shows the construct cluster.';box.appendChild(t)}}
 function list(ids){return ids.length?'<ul>'+ids.slice().sort((a,b)=>byId[a].year-byId[b].year).map(i=>`<li>${i} <span class="muted">${byId[i].language}</span></li>`).join('')+'</ul>':'<p class="muted">none</p>'}
 function panel(){const p=document.getElementById('panel');if(!st.pin){p.innerHTML='<h3>Details</h3><p class="muted">Click a node to see which table papers it cites and which cite it. Click empty space to clear.</p><p class="muted">Black arrows: the selected paper cites; blue arrows: cited by. Hollow nodes have no reference list available (no PDF, a web page or a dataset description), so they can only receive citations.</p>';return}
- const n=byId[st.pin];p.innerHTML=`<h3>${n.id}</h3><div class="meta">${n.language} · ${n.cluster}${n.community?` · citation community ${n.community}`:''}</div>${n.link&&/^https?:/.test(n.link)?`<p><a href="${n.link}">Paper link</a></p>`:''}
+ const n=byId[st.pin];p.innerHTML=`<h3>${n.id}</h3><div class="meta">${n.language} · ${n.cluster}${n.community?` · Community ${n.community}`:''}</div>${n.link&&/^https?:/.test(n.link)?`<p><a href="${n.link}">Paper link</a></p>`:''}
  <b>Cited by ${n.cited_by}</b> <span class="muted">of ${n.potential_citers} table papers that could cite it (same year or later, or citing a preprint)</span>${list(inn[n.id])}<b>Cites ${n.cites} table papers</b>${n.has_reference_list?'':' <span class="muted">(no reference list available)</span>'}${list(out[n.id])}`}
 function seg(id,key){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{st[key]=b.dataset.v;document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x===b));render()})}
 seg('layoutSeg','layout');seg('colorSeg','color');seg('labelSeg','labels');

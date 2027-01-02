@@ -225,7 +225,7 @@ for _a,_b,_c in [
   ("['cluster','Main category'],","['cats','Categories'],",1),
   ("<td>${n.cluster}${n.cats?'<br><span class=\"muted\">all: '+n.cats+'</span>':''}","<td>${(n.pie||[]).length?n.pie.map(([k,s])=>CL[k-1]+(s==='border'?' (border)':'')).join('<br>'):n.cluster}",1),
   (",n.language,n.cluster,n.cats,",",n.language,...(n.pie||[]).map(([k])=>CL[k-1]),n.cats,",1),
-  ("${n.language} · ${n.cluster}${n.cats?' (all: '+n.cats+')':''}","${n.language} · ${n.cats?((n.pie||[]).length>1?'categories ':'category ')+n.cats:n.cluster}",2)]:
+  ("${n.language} · ${n.cluster}${n.cats?' (all: '+n.cats+')':''}","${n.language} · ${n.cats?((n.pie||[]).length>1?'Categories ':'Category ')+n.cats:n.cluster}",2)]:
     assert t.count(_a)==_c,(_a[:50],t.count(_a)); t=t.replace(_a,_b)
 # v47: heatmap of datasets per language x category under the network (author 2027-01-01).
 # Built at every update from the current table (data/sensorimotor_norms_table.xlsx, written by build_table.py before this step),
