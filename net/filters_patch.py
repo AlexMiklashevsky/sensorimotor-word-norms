@@ -1,7 +1,7 @@
 # v6: filter controls for the citation network page (executed by build_page_v2.py)
 FILT=[
 ('</div>\n<div class="chips" id="chips"></div>','''</div>
-<div class="controls" id="filters"><span class="lbl" style="font-weight:600">Filters</span>
+<div class="controls" id="filters"><span class="lbl" style="font-weight:600">Filters (numbers in parentheses: papers)</span>
  <span><span class="lbl">Years</span><span class="yr"><input type="range" id="y0" aria-label="From year"><input type="range" id="y1" aria-label="To year"></span> <span id="yrLab" class="yrlab"></span></span>
  <span><span class="lbl">Rater group</span><select id="f_rg"></select></span>
  <span><span class="lbl">Perspective</span><select id="f_pp"></select></span>

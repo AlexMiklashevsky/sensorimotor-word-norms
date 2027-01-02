@@ -115,7 +115,7 @@ res <- list(
   oNMI_vs_categories = round(onmi_cat, 3), oNMI_vs_study = round(onmi_sty, 3), oNMI_vs_language = round(onmi_lan, 3),
   oNMI_categories_null_mean = round(mean(null_onmi), 3), oNMI_categories_null_p99 = round(quantile(null_onmi, 0.99)[[1]], 3), oNMI_categories_null_max = round(max(null_onmi), 3),
   newer_cited_edges = nrow(newer), newer_examples = lapply(seq_len(min(8, nrow(newer))), function(i) c(newer$citing[i], newer$cited[i])),
-  shared_author_links = sum(shared), noshared_edges = sum(!shared), noshared_n_nodes = vcount(u2), noshared_n_communities = length(unique(com2)),
+  shared_author_links = sum(shared), noshared_edges = ecount(u2), noshared_n_nodes = vcount(u2), noshared_n_communities = length(unique(com2)),
   noshared_n_unassigned = length(ids2) - length(i2), noshared_modularity = round(max(mods2), 3),
   noshared_stability_mean_ARI = round(mean(stab2), 3), noshared_stability_min_ARI = round(min(stab2), 3),
   noshared_oNMI_vs_categories = round(onmi2_cat, 3), noshared_oNMI_vs_study = round(onmi2_sty, 3), noshared_oNMI_vs_language = round(onmi2_lan, 3),

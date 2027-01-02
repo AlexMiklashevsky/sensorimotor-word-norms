@@ -6,7 +6,7 @@ def _seg(a,b): i=t.index(a); j=t.index(b,i); return t[i:j]
 _net=_seg('<p class="sub">','<h2>What the network shows</h2>')
 _old=_seg('<p class="sub">','</div>\n</body>') if '</div>\n</body>' in t else None
 _start=t.index('<p class="sub">'); _end=t.index('<div id="method"></div>')+len('<div id="method"></div>')
-_tfilters='''<div class="controls" id="tfilters"><span class="lbl" style="font-weight:600">Filters</span>
+_tfilters='''<div class="controls" id="tfilters"><span class="lbl" style="font-weight:600">Filters (numbers in parentheses: papers)</span>
  <input type="search" id="tq" placeholder="Find a paper (e.g., Lynott)">
  <span><span class="lbl">Language</span><select id="t_lang"></select></span>
  <span><span class="lbl">Category</span><select id="t_cat"></select></span>
@@ -32,7 +32,9 @@ _search_html=f"""<p>The overview began with a table the authors compiled from th
 <p>Studies were included if they collected new ratings of words, alone or with a matching picture, on at least one sensory, motor or body-object scale. Picture-only, sentence and feature-listing norms were excluded, as were production tasks, reanalyses of existing norms, and duplicates of datasets already in the table. The final table contained 161 rows from 145 papers.</p>
 <p>The citation-based steps can be rerun from saved scripts and data. Some parts were not logged and cannot be repeated exactly: the compilation of the starting table, the web search queries, and the keyword filter of the last sweep. Coverage is limited by OpenAlex, which had no record for 14 table papers and has incomplete citation data for non-English journals, books and theses. No bibliographic or native-language databases were searched. Titles and abstracts were screened by the AI assistant alone, with no second human screener.</p>
 <p><b>Didn't find your study?</b> Contact us and attach the documentation sheet from the Planning a study tab (or ask us for a short form). After a check, the study will be added to the network and the table in the next update.</p>
-<p class="lbl">Last updated: 2026-11-27</p>"""
+<p class="lbl">Search last updated: 2026-11-27</p>"""
+import json as _jt
+_nrows=len([x for x in _jt.load(open(ROOT+'/work/records.json',encoding='utf-8')) if not x.get('_excluded')])
 _body=f'''<nav class="tabs" role="tablist" aria-label="Sections">
  <button role="tab" data-t="network" aria-selected="true">Interactive network</button><button role="tab" data-t="details" aria-selected="false">Details</button><button role="tab" data-t="table" aria-selected="false">Table</button><button role="tab" data-t="references" aria-selected="false">References</button><button role="tab" data-t="contact" aria-selected="false">Contact</button>
 </nav>
@@ -47,7 +49,7 @@ _body=f'''<nav class="tabs" role="tablist" aria-label="Sections">
 <div id="method"></div>
 </section>
 <section class="tabp" id="tab-table" role="tabpanel" hidden>
-<p class="sub">One row per paper in the interactive network. Click a column header to sort. The filters here work independently of the network filters.</p>
+<p class="sub">One row per paper in the interactive network ({len(nodes)} papers); papers with datasets in several languages are one row here and one row per language in the downloadable overview table ({_nrows} rows). Click a column header to sort. The filters here work independently of the network filters.</p>
 {_tfilters}
 <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
 </section>
@@ -61,10 +63,10 @@ _body=f'''<nav class="tabs" role="tablist" aria-label="Sections">
 <h3 class="fh">Contact</h3>
 <p>Alex Miklashevsky, University of Potsdam<br><a href="#" id="mailme" data-u="armanster31" data-d="gmail.com">armanster31 [at] gmail [dot] com</a> <span class="muted">(click to write an email)</span></p>
 <h3 class="fh">How to cite</h3>
-<p>Miklashevsky, A., Ulianova, T., &amp; Platonova, O. (in prep.). Sensorimotor word norms: An overview.</p>
+<p>Miklashevsky, A., Ulianova, T., &amp; Platonova, O. (in prep.). Sensorimotor word norms across 19 languages: A mini-review.</p>
 <h3 class="fh">License</h3>
 <p>Data (overview table, citation network, codings and references): <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, please cite as above. Code: <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a>.</p>
-<h3 class="fh">Last update</h3>
+<h3 class="fh">Last update of this page</h3>
 <p>{_stamp}</p>
 </section>'''
 t=t[:_start]+_body+t[_end:]
@@ -151,7 +153,7 @@ _cfg=_json.load(open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.ab
 _gc=(_cfg.get('goatcounter_code') or '').strip()
 if _gc:
     assert _re.fullmatch(r'[a-z0-9-]+',_gc), 'goatcounter_code: lowercase letters, digits and hyphens only'
-    _a='<h3 class="fh">Last update</h3>'
+    _a='<h3 class="fh">Last update of this page</h3>'
     assert t.count(_a)==1
     t=t.replace(_a,'<h3 class="fh">Visitor statistics</h3>\n<p>This page counts visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which sets no cookies and stores no personal data. It records page views, the referring site, browser, screen size and country, only as totals. See the <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter privacy policy</a>.</p>\n'+_a,1)
     _a='</script></body></html>'
@@ -163,7 +165,7 @@ _nrows=len(_recs); _npap=len({x['Authors'] for x in _recs}); _nlang=len({x['Lang
 _intro=f'''<div id="intro">
 <p>This site collects published rating norms that describe how words relate to perception and action, e.g., sensory modality strength, body-object interaction, graspability, or effector involvement. It currently covers {_nrows:,} datasets from {_npap:,} papers in {_nlang} languages.</p>
 <p>The <a href="#network">Interactive network</a> shows how these papers cite each other. The <a href="#table">Table</a> lets you search and filter all papers, and <a href="#planning">Planning a study</a> helps you design a new rating study and finds the most similar existing datasets. How the datasets were found and how the network was built is explained under <a href="#details">Details</a>.</p>
-<p>If you use this overview, please cite: Miklashevsky, A., Ulianova, T., &amp; Platonova, O. (in prep.). <i>Sensorimotor word norms: An overview.</i></p>
+<p>If you use this overview, please cite: Miklashevsky, A., Ulianova, T., &amp; Platonova, O. (in prep.). <i>Sensorimotor word norms across 19 languages: A mini-review.</i></p>
 <button type="button" id="introHide" class="fbtn">Hide intro</button>
 </div>
 <button type="button" id="introShow" class="fbtn" hidden>Show intro</button>
@@ -211,7 +213,7 @@ t=t.replace('.lbl{','#tbl a.dlink{font-size:.85em}\n.lbl{',1)
 _a='<h3 class="fh">How the network was built</h3>'; assert t.count(_a)==1
 t=t.replace(_a,'''<h3 class="fh">How the table entries were extracted</h3>
 <p>The column Item selection describes which words were rated in each dataset and how they were chosen: where the words came from, the selection criteria and exclusions, and the composition of the set (e.g., semantic categories or word classes). Only rated words are described; fillers and pseudowords that were not rated are left out. For experimental studies that rated a larger pool of words to select their stimuli, both the rated pool and the selected subset are described.</p>
-<p>The descriptions were extracted from the Stimuli or Materials sections of the papers with the help of an AI assistant (Claude, Anthropic) and spot-checked by the authors. Where a paper does not say where its words came from, the entry reads „source not reported“. This means that nothing was found in the Methods section after a search of the full text; supplementary materials were not checked. Four datasets could not be checked against a full text: for two, no full text was available, one is described only in a conference abstract, and one only through its rating instructions.</p>
+<p>The descriptions were extracted from the Stimuli or Materials sections of the papers with the help of an AI assistant (Claude Opus 5.5, Anthropic) and spot-checked by the authors. Where a paper does not say where its words came from, the entry reads „source not reported“. This means that nothing was found in the Methods section after a search of the full text; supplementary materials were not checked. Four datasets could not be checked against a full text: for two, no full text was available, one is described only in a conference abstract, and one only through its rating instructions.</p>
 '''+_a,1)
 # v45: Paper link in the Selected paper panel opens in a new tab and uses the first URL only (as in the table)
 _a='<p><a href="${n.link}">Paper link</a></p>'; assert t.count(_a)==1
